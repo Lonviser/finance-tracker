@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ITransaction } from "../../types/transaction"; 
 
 interface TransactionFormProps {
   onSubmit: (transaction: Omit<ITransaction, 'id'>) => void;
@@ -11,13 +12,13 @@ export const TransactionForm = ({ onSubmit }: TransactionFormProps) => {
   const [date, setDate] = useState('');
   const [description, setDescription] = useState('');
 
-  const handleSubmit = (e: React.FormEvent)=>{
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
     const newTransaction = {
       amount: Number(amount),
       type: type,
-      category : category,
+      category: category,
       date: date || new Date().toISOString().split('T')[0],
       description: description,
     };
@@ -29,8 +30,7 @@ export const TransactionForm = ({ onSubmit }: TransactionFormProps) => {
     setCategory('');
     setDate('');
     setDescription('');
-    }
-  }
+  }; 
 
   return (
     <form onSubmit={handleSubmit}>
@@ -47,50 +47,8 @@ export const TransactionForm = ({ onSubmit }: TransactionFormProps) => {
         />
       </div>
 
-      <div>
-        <label htmlFor="type">Тип операции</label>
-        <select
-          value={type}
-          id="type"
-          onChange={(e) => setType(e.target.value as 'income' | 'expense')}
-        >
-          <option value="expense">Расход</option>
-          <option value="income">Доход</option> {/* ИСПРАВЛЕНО */}
-        </select>
-      </div>
-
-      <div>
-        <label htmlFor="category">Категория</label>
-        <input
-          type="text"
-          id="category"
-          value={category}
-          onChange={(e) => setCategory(e.target.value)}
-          required
-        />
-      </div>
-
-      <div>
-        <label htmlFor="date">Дата</label>
-        <input
-          type="date"
-          id="date" 
-          value={date}
-          onChange={(e) => setDate(e.target.value)}
-        />
-      </div>
-
-      <div>
-        <label htmlFor="description">Описание</label>
-        <textarea // ИСПРАВЛЕНО: textarea вместо input
-          id="description"
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-        />
-      </div>
-
 
       <button type="submit">Добавить</button>
     </form>
   );
-};
+}; 
